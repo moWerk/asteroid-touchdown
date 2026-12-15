@@ -11,6 +11,7 @@ A precision lunar lander game for [AsteroidOS](https://asteroidos.org). Tilt you
 ## SailfishOS
 
 Reviewing the code? Start with [review-and-architecture-hints.md](review-and-architecture-hints.md).
+The SailfishOS versions are in [CHANGELOG.md](CHANGELOG.md).
 
 This branch is the SailfishOS version of the game. It is plain QML, so
 one noarch package runs on Sailfish OS 3.4 and later. It was played on a
@@ -163,13 +164,20 @@ The world gets harder as levels increase. The target pad moves progressively fur
 
 ---
 
-## IPK Sideload
+## Watch (AsteroidOS)
+
+The sections below describe the watch app on the `main` branch. On this
+SailfishOS branch the game is `qml/game/main.qml` (the same three tuning
+blocks at its top), the package is the noarch RPM above, and progress is
+kept in dconf under `/apps/harbour-asteroid-touchdown`.
+
+### IPK Sideload
 
 Check the releases tab for the latest release including installable binary .ipk
 
 ---
 
-## Building
+### Building
 
 Touchdown is built with the [AsteroidOS SDK](https://asteroidos.org/wiki/building-asteroidos/) using the standard CMake Qt5 workflow.
 
@@ -191,7 +199,7 @@ The watch connects over USB at `192.168.2.15` via RNDIS. Run `sudo dhclient <int
 
 ---
 
-## Tuning
+### Tuning
 
 All physics, viewport, and world generation constants are documented inline in the three QtObjects at the top of `src/main.qml`:
 
@@ -203,7 +211,7 @@ Changing any of these values requires a rebuild. No tuning values are hardcoded 
 
 ---
 
-## Persistent data
+### Persistent data
 
 Save data is stored at `~/.config/asteroid-touchdown/game.ini` on the watch. It contains highest unlocked level, per-level best times, combo high score, and active combo stash state. Delete this file to reset all progress.
 
@@ -246,3 +254,16 @@ poetaster pointed this out in the forum (his spirit level does the same),
 and a sandboxed test on a Jolla C2 confirmed that the tilt works with
 only Camera. With Sensors, the store's validator rejected the game; with
 Camera, nothing else stands in the way.
+
+## Credits
+
+- The game is the AsteroidOS watch app Touchdown by moWerk
+  (Timo Könnecke); this branch is its SailfishOS port. The ship and
+  thruster artwork comes from the watch version.
+- App developer poetaster, in the SailfishOS forum: the idea to ship pure
+  QML in one noarch package, and the Camera permission that gives the
+  accelerometer to a Jolla Store app.
+- Barlow by Jeremy Tribby, Xolonium by Severin Meyer and Teko by the Teko
+  Project Authors, all SIL Open Font License 1.1, taken from AsteroidOS's
+  asteroid-fonts (`qml/game/fonts/`).
+- The title art is AI-generated with Grok (xAI), see `qml/game/img/README`.
