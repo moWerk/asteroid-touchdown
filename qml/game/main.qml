@@ -363,12 +363,6 @@ Item {
     readonly property bool paused: false
     readonly property bool inPreGame: !playing
 
-    // Test hook (set from main.cpp): start a round without a tap
-    Timer {
-        interval: 500
-        running: typeof selftestAutostart !== "undefined" && selftestAutostart
-        onTriggered: startOverlay.launchRequested(currentLevel)
-    }
     DisplayBlanking { preventBlanking: keepAwake }
 
     // ── Accelerometer
