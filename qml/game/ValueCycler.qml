@@ -24,19 +24,21 @@ import "."
 
     Unlike OptionCycler there is no title label — just the value itself.
     Tap anywhere to advance to the next item. Wraps at end of array.
+    The values may be numbers; prefix is only shown, never handed back.
 */
 Item {
     id: root
 
     property var    valueArray:   []
-    property string currentValue: valueArray.length > 0 ? valueArray[0] : ""
+    property var    currentValue: valueArray.length > 0 ? valueArray[0] : ""
+    property string prefix:       ""
     property color  labelColor:   "#FFFFFF"
 
-    signal valueChanged(string value)
+    signal valueChanged(var value)
 
     Label {
         anchors.centerIn: parent
-        text: currentValue
+        text: root.prefix + root.currentValue
         color: root.labelColor
         font.pixelSize: Dims.l(10)
         horizontalAlignment: Text.AlignHCenter

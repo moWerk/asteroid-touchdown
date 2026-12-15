@@ -99,12 +99,13 @@ Item {
                 height: Dims.l(14)
                 valueArray: {
                     var arr = []
-                    for (var i = 1; i <= TouchdownStorage.highestUnlockedLevel; i++) arr.push("Level " + i)
+                    for (var i = 1; i <= TouchdownStorage.highestUnlockedLevel; i++) arr.push(i)
                     return arr
                 }
-                currentValue: "Level " + root.currentLevel
+                prefix: "Level "
+                currentValue: root.currentLevel
                 labelColor: root.comboEligible ? "#f0c30e" : "#FFFFFF"
-                onValueChanged: root.levelSelected(parseInt(value.replace("Level ", "")))
+                onValueChanged: root.levelSelected(value)
             }
 
             Item {
