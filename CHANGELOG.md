@@ -2,7 +2,7 @@
 
 Newest first. The watch versions are on the `main` branch.
 
-## Unreleased
+## 1.2.1 (2026-12-20)
 
 - Removed a test hook that waited for a C++ property no longer set.
 - The level cyclers hold level numbers and add "Level " only for the

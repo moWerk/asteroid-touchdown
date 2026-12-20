@@ -55,7 +55,7 @@ below the camera notch.
 
 Download the RPM from the releases page and install it:
 
-    devel-su pkcon install-local harbour-asteroid-touchdown-1.2.0-1.noarch.rpm
+    devel-su pkcon install-local harbour-asteroid-touchdown-1.2.1-1.noarch.rpm
 
 The app runs in the SailfishOS sandbox with the Camera permission, which
 on SailfishOS includes the motion sensors; the camera is never used. The
